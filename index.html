@@ -69,6 +69,13 @@
         <article class="panel"><div class="card-label">Informasi rilis</div><div class="timeline"><p><strong>Tanggal rilis</strong><br><span id="dateText">Belum tersedia</span></p></div><div class="timeline"><p><strong>File instalasi</strong><br><span id="assetText">Belum tersedia</span></p></div><div class="timeline"><p><strong>Sumber</strong><br>GitHub Releases · fatteh-gans/panel</p></div></article>
       </div>
     </section>
+    <section id="liveStatus">
+      <div class="section-head"><h2>Status layanan</h2><p>Informasi langsung dari server DarkSoul AI.</p></div>
+      <div class="release">
+        <article class="panel"><div class="card-label">Status website</div><h3 id="serviceStatus" style="font-size:20px;margin:7px 0">Memeriksa...</h3><p id="serviceStatusInfo">Menghubungi server...</p></article>
+        <article class="panel"><div class="card-label">Pengumuman resmi</div><h3 id="noticeTitle" style="font-size:20px;margin:7px 0">Tidak ada pengumuman</h3><p id="noticeMessage">Pengumuman terbaru akan tampil di sini.</p></article>
+      </div>
+    </section>
     <section>
       <div class="download"><div><h2>Download DarkSoul AI</h2><p id="downloadInfo">Tombol unduhan aktif otomatis setelah APK dilampirkan pada rilis GitHub.</p></div><a class="btn disabled" id="downloadBtn" aria-disabled="true">APK belum tersedia</a></div>
     </section>
@@ -108,6 +115,29 @@ async function loadRelease(){
   const badge=document.getElementById('statusBadge');badge.innerHTML='<span class="dot"></span> Menunggu rilis resmi';
  }
 }
-loadRelease();
+async function loadSiteStatus(){
+ try{
+  const response=await fetch('https://fatteh.vercel.app/api/site-status',{headers:{'Accept':'application/json'},cache:'no-store'});
+  if(!response.ok) throw new Error('Status server belum tersedia');
+  const data=await response.json();
+  const maintenance=data.status==='maintenance';
+  safeText(document.getElementById('serviceStatus'),maintenance?'Maintenance':'Online');
+  safeText(document.getElementById('serviceStatusInfo'),maintenance?'Website sedang dalam pemeliharaan. Beberapa layanan mungkin tidak tersedia.':'Layanan utama berjalan normal.');
+  document.getElementById('serviceStatus').style.color=maintenance?'#ffc078':'#8cf0c5';
+  if(data.announcement){
+   safeText(document.getElementById('noticeTitle'),'Pengumuman dari Owner');
+   safeText(document.getElementById('noticeMessage'),data.announcement);
+  }else{
+   safeText(document.getElementById('noticeTitle'),'Tidak ada pengumuman');
+   safeText(document.getElementById('noticeMessage'),'Belum ada informasi terbaru.');
+  }
+ }catch(error){
+  safeText(document.getElementById('serviceStatus'),'Tidak diketahui');
+  safeText(document.getElementById('serviceStatusInfo'),error.message);
+  safeText(document.getElementById('noticeTitle'),'Belum tersedia');
+  safeText(document.getElementById('noticeMessage'),'Informasi server belum dapat dimuat.');
+ }
+}
+loadRelease();\nloadSiteStatus();
 </script>
 </body></html>
