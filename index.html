@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Pusat informasi pembaruan resmi DarkSoul AI. Lihat status, catatan versi, dan informasi rilis terbaru.">
+  <title>DarkSoul AI — Update Center</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080b14;--panel:#101626;--panel2:#0c1220;--line:#202b43;--text:#eef2ff;--muted:#98a5bf;--purple:#9b7bff;--blue:#55b8ff;--green:#61e6b0}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,#292052 0,transparent 34%),radial-gradient(ellipse at 5% 32%,#102c49 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 0 28px #8d72ff55;font-size:18px}
+    nav{display:flex;gap:28px;color:var(--muted);font-size:14px}nav a:hover{color:white}
+    .hero{padding:88px 0 65px;display:grid;grid-template-columns:1.25fr .75fr;gap:45px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #9b7bff55;border-radius:99px;background:#9b7bff12;color:#c9baff;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(42px,7vw,70px);line-height:1.04;letter-spacing:-2.8px;margin:22px 0 18px}h1 span{background:linear-gradient(90deg,#b69aff,#66c7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:590px;color:var(--muted);font-size:17px;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:750;font-size:14px;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#ffffff08}
+    .btn.primary{background:linear-gradient(110deg,#8c6cff,#398edc);border:0;box-shadow:0 8px 30px #6d5bdf35}.btn.disabled{color:#9ba5b8;background:#ffffff08;cursor:not-allowed}
+    .hero-card{border:1px solid #8d7bff42;background:linear-gradient(145deg,#171d32eF,#0d1423f2);border-radius:24px;padding:26px;box-shadow:0 25px 80px #0008;position:relative;overflow:hidden}
+    .hero-card:before{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-100px;background:#8868ff35;filter:blur(45px);border-radius:50%}
+    .orb{width:88px;height:88px;border-radius:26px;background:linear-gradient(145deg,#a58bff,#49baff);display:grid;place-items:center;font-size:38px;box-shadow:0 12px 40px #7662ff55;margin-bottom:25px}
+    .card-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}.version{font-size:28px;font-weight:850;margin:5px 0 14px}.status{display:inline-flex;gap:8px;align-items:center;border:1px solid #61e6b044;background:#61e6b012;color:#8cf0c5;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700}
+    section{padding:30px 0 65px}.section-head{margin-bottom:22px}.section-head h2{font-size:27px;letter-spacing:-.7px;margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.panel{background:linear-gradient(145deg,#111a2b,#0c1220);border:1px solid var(--line);border-radius:18px;padding:22px}.panel .icon{font-size:23px;margin-bottom:12px}.panel h3{font-size:16px;margin:0 0 7px}.panel p{color:var(--muted);font-size:13px;margin:0}
+    .release{display:grid;grid-template-columns:1fr 1fr;gap:16px}.release .panel{min-height:190px}.release ul{padding-left:18px;color:var(--muted);font-size:14px;margin-bottom:0}
+    .timeline{border-left:1px solid #53617c;padding:2px 0 2px 22px;margin:18px 0 0 7px}.timeline p{color:var(--muted);font-size:14px;margin:0}.timeline strong{color:var(--text)}
+    .download{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(110deg,#211c42,#102a42);border:1px solid #8271d855;border-radius:22px;padding:27px}.download h2{margin:0 0 5px;font-size:23px}.download p{margin:0;color:#b5bfd3;font-size:14px}
+    footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#7f8ba5;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 40px;gap:28px}.grid{grid-template-columns:1fr}.release{grid-template-columns:1fr}nav{gap:14px;font-size:12px}.download{align-items:flex-start;flex-direction:column}h1{letter-spacing:-1.8px}}
+    @media(max-width:430px){.wrap{width:min(100% - 28px,1100px)}header{height:68px}nav{gap:10px}.brand{font-size:14px}.logo{width:34px;height:34px}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top"><span class="logo">✦</span><span>DARKSOUL <span style="color:#a995ff">AI</span></span></a>
+    <nav aria-label="Navigasi"><a href="#status">Status</a><a href="#fitur">Fitur</a><a href="#riwayat">Riwayat</a></nav>
+  </header>
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Official update center</div>
+        <h1>DarkSoul AI<br><span>Update Center.</span></h1>
+        <p class="lead">Satu tempat untuk memantau kabar terbaru DarkSoul AI. Cek status aplikasi, informasi pembaruan, dan catatan rilis tanpa perlu mencari-cari.</p>
+        <div class="actions"><a class="btn primary" href="#status">Lihat status update <span>↗</span></a><a class="btn" href="#riwayat">Catatan versi</a></div>
+      </div>
+      <aside class="hero-card" id="status">
+        <div class="orb">✦</div>
+        <div class="card-label">Status aplikasi</div>
+        <div class="version">Dalam persiapan</div>
+        <div class="status"><span class="dot"></span> Update belum dipublikasikan</div>
+        <p style="color:var(--muted);font-size:13px;margin:17px 0 0">Informasi versi dan file instalasi akan ditampilkan di sini setelah rilis resmi tersedia.</p>
+      </aside>
+    </div>
+
+    <section id="fitur">
+      <div class="section-head"><h2>Yang tersedia di sini</h2><p>Informasi penting DarkSoul AI, dirapikan dalam satu halaman.</p></div>
+      <div class="grid">
+        <article class="panel"><div class="icon">🚀</div><h3>Update terbaru</h3><p>Pengumuman versi terbaru dan ringkasan perubahan aplikasi.</p></article>
+        <article class="panel"><div class="icon">🧩</div><h3>Fitur baru</h3><p>Informasi fitur, peningkatan, dan perubahan pengalaman penggunaan.</p></article>
+        <article class="panel"><div class="icon">🛡️</div><h3>Status layanan</h3><p>Informasi jika ada pemeliharaan atau gangguan layanan.</p></article>
+      </div>
+    </section>
+
+    <section id="riwayat">
+      <div class="section-head"><h2>Riwayat pembaruan</h2><p>Catatan rilis resmi akan ditambahkan setiap kali versi baru diterbitkan.</p></div>
+      <div class="release">
+        <article class="panel">
+          <div class="card-label">Changelog</div><h3 style="font-size:20px;margin:7px 0">Belum ada rilis publik</h3>
+          <p>Belum ada catatan versi yang dipublikasikan. Bagian ini akan memuat daftar perubahan setelah update pertama tersedia.</p>
+        </article>
+        <article class="panel">
+          <div class="card-label">Informasi rilis</div>
+          <div class="timeline"><p><strong>Rilis berikutnya</strong><br>Menunggu informasi versi resmi.</p></div>
+          <div class="timeline"><p><strong>File APK</strong><br>Belum tersedia untuk diunduh.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="download">
+        <div><h2>Download DarkSoul AI</h2><p>File APK akan muncul di halaman ini setelah tautan rilis resmi ditambahkan.</p></div>
+        <span class="btn disabled" aria-disabled="true">APK belum tersedia</span>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> DarkSoul AI · Update Center</span><span>Made for DarkSoul AI</span></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
