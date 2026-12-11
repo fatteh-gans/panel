@@ -35,15 +35,15 @@
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="#top"><span class="logo">✦</span><span>DARKSOUL <span style="color:#a995ff">AI</span></span></a>
+    <a class="brand" href="#top"><span class="logo">✦</span><span id="siteBrandName">DARKSOUL <span style="color:#a995ff">AI</span></span></a>
     <nav aria-label="Navigasi"><a href="#status">Status</a><a href="#fitur">Fitur</a><a href="#riwayat">Riwayat</a></nav>
   </header>
   <main id="top" class="wrap">
     <div class="hero">
       <div>
         <div class="eyebrow"><span class="dot"></span> Official update center</div>
-        <h1>DarkSoul AI<br><span>Update Center.</span></h1>
-        <p class="lead">Pusat informasi dan unduhan resmi DarkSoul AI. Versi terbaru, catatan perubahan, dan file APK ditampilkan otomatis dari rilis GitHub.</p>
+        <h1><span id="siteHeroName">DarkSoul AI</span><br><span>Update Center.</span></h1>
+        <p class="lead" id="siteLead">Pusat informasi dan unduhan resmi DarkSoul AI. Versi terbaru, catatan perubahan, dan file APK ditampilkan otomatis dari rilis GitHub.</p>
         <div class="actions"><a class="btn primary" href="#status">Cek update <span>↗</span></a><a class="btn" href="#riwayat">Catatan versi</a></div>
       </div>
       <aside class="hero-card" id="status">
@@ -140,5 +140,29 @@ async function loadSiteStatus(){
 }
 loadRelease();
 loadSiteStatus();
+
+// Brand and tagline are shared with the main website and editable from Telegram.
+async function loadTelegramManagedBrand() {
+  try {
+    const response = await fetch("https://fatteh.vercel.app/api/site-config", { cache: "no-store" });
+    if (!response.ok) return;
+    const config = (await response.json()).config || {};
+    if (config.siteName) {
+      const name = String(config.siteName).slice(0, 60);
+      document.getElementById("siteBrandName").textContent = name + " ";
+      document.getElementById("siteHeroName").textContent = name + " AI";
+      document.title = name + " AI — Update Center";
+    }
+    if (config.tagline) {
+      const lead = document.getElementById("siteLead");
+      lead.textContent = String(config.tagline).slice(0, 160) +
+        " · Pusat informasi versi terbaru, catatan perubahan, dan unduhan resmi.";
+    }
+  } catch (error) {
+    console.warn("Brand config belum tersedia:", error.message);
+  }
+}
+loadTelegramManagedBrand();
+
 </script>
 </body></html>
