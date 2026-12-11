@@ -144,9 +144,9 @@ loadSiteStatus();
 // Brand and tagline are shared with the main website and editable from Telegram.
 async function loadTelegramManagedBrand() {
   try {
-    const response = await fetch("https://fatteh.vercel.app/api/site-config", { cache: "no-store" });
+    const response = await fetch("https://fatteh.vercel.app/api/site-status", { cache: "no-store" });
     if (!response.ok) return;
-    const config = (await response.json()).config || {};
+    const config = (await response.json()).websiteConfig || {};
     if (config.siteName) {
       const name = String(config.siteName).slice(0, 60);
       document.getElementById("siteBrandName").textContent = name + " ";
